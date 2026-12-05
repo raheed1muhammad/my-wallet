@@ -537,8 +537,47 @@ async function testTrading() {
   check('rules allow the trading collection', /'trading'/.test(fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8')));
 }
 
+/* ---------- diary budget, streak and month filter ---------- */
+function testBudget() {
+  section('diary budget, streak, month filter');
+  const A = new Function(between(ix, '/* budget engine: pure calculations */', '/* end of budget engine */') + ';return {bgClean,bgRule,bgMonth,bgIndex,bgHistory,bgRuleOk}')();
+  const cfg = A.bgClean(null, ['Rent']);
+  eq('off by default', cfg.on, false);
+  eq('default rule 50/30/20', A.bgRule(cfg, '2026-04'), [50, 30, 20]);
+  const I = (date, type, amount, category) => ({ date, type, amount, category: category || 'Shopping', currency: 'OMR' });
+  /* April has 30 days. Income 100 -> daily budget 30 -> 1.000 a day */
+  const base = [I('2026-04-01', 'income', 100, 'Salary')];
+  let m = A.bgMonth(A.bgIndex(base.concat([I('2026-04-21', 'expense', 1.9)]), 'OMR'), '2026-04', 'OMR', cfg, '2026-04-23');
+  eq('budget is 30% of income', [m.budget, m.needsBudget, m.saveTarget], [30, 50, 20]);
+  eq('unspent days raise the limit', m.days[20].limit, 3);
+  /* owner's example: 10 days left, 10 to spend, 1.9 spent: 8.1 over 9 days = 0.9 */
+  m = A.bgMonth(A.bgIndex(base.concat([I('2026-04-01', 'expense', 20), I('2026-04-21', 'expense', 1.9)]), 'OMR'), '2026-04', 'OMR', cfg, '2026-04-23');
+  eq('limit with 10 days left', m.days[20].limit, 1);
+  eq('over the limit breaks the day', m.days[20].state, 'miss');
+  eq('extra is shared over the other days', m.days[21].limit, 0.9);
+  eq('past good day, today open, future', [m.days[21].state, m.days[22].state, m.days[23].state], ['ok', 'open', 'future']);
+  m = A.bgMonth(A.bgIndex(base.concat([I('2026-04-02', 'expense', 60, 'Rent')]), 'OMR'), '2026-04', 'OMR', cfg, '2026-04-03');
+  eq('needs do not touch the daily limit', [m.days[1].state, m.spent, m.needs], ['ok', 0, 60]);
+  m = A.bgMonth(A.bgIndex(base, 'OMR'), '2026-05', 'OMR', cfg, '2026-05-02');
+  eq('last month income used until this month has income', [m.fromPrev, m.budget], [true, 30]);
+  m = A.bgMonth(A.bgIndex([I('2026-04-01', 'expense', 1)], 'OMR'), '2026-04', 'OMR', cfg, '2026-04-03');
+  eq('no income: no result', m.days[0].state, 'none');
+  const h = A.bgHistory(A.bgIndex(base.concat([I('2026-04-05', 'expense', 9)]), 'OMR'), 'OMR', cfg, '2026-04-10', () => 0);
+  eq('streak restarts after a miss', [h.cur, h.best, h.okDays], [4, 4, 8]);
+  const r = A.bgClean({ on: true, r: [{ m: '2026-05', p: [40, 40, 20] }, { m: '2026-06', p: [90, 90, 90] }], sv: { 'OMR2026-05': 5, bad: 2 } }, []);
+  eq('new rule starts at its month', [A.bgRule(r, '2026-04'), A.bgRule(r, '2026-07')], [[50, 30, 20], [40, 40, 20]]);
+  eq('bad saved values dropped', Object.keys(r.sv), ['OMR2026-05']);
+  check('rule must add to 100', !A.bgRuleOk([50, 30, 30]) && A.bgRuleOk([60, 30, 10]) && !A.bgRuleOk([80, 0, 20]));
+  const F = new Function(between(ix, '/* month filter of the detail screen */', '/* end of month filter */') + ';return {chatMonths,monthFilter}')();
+  const items = ['2026-03-02', '2026-04-05', '2026-04-09'].map(d => ({ e: { date: d } }));
+  eq('all months', F.monthFilter(items, 'all', '', '2026-04').length, 3);
+  eq('this month', F.monthFilter(items, 'month', '', '2026-04').length, 2);
+  eq('selected month', F.monthFilter(items, 'pick', '2026-03', '2026-04').length, 1);
+  eq('month list newest first with the current one', F.chatMonths(items, '2026-05'), ['2026-05', '2026-04', '2026-03']);
+}
+
 (async () => {
-  const parts = [testEscAndCsv, testMoney, testRestore, testPatch, testSave, testSignOut, testOptimistic, testCacheFirst, testStartup, testVersionData, testSip, testTrading];
+  const parts = [testEscAndCsv, testMoney, testRestore, testPatch, testSave, testSignOut, testOptimistic, testCacheFirst, testStartup, testVersionData, testSip, testTrading, testBudget];
   for (const p of parts) { try { await p(); } catch (e) { fail++; console.log('FAIL: ' + p.name + ' could not run: ' + e.message); } }
   console.log('\n' + pass + ' checks passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
