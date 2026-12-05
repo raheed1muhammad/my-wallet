@@ -632,13 +632,17 @@ body{font-family:var(--font-body)}button,input,select,textarea{font-family:inher
 /* ===== v9: Settings ===== */
 #igMore{position:fixed;top:58px;right:14px;z-index:80;min-width:200px;padding:6px;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.3)}
 #igMore[hidden],#igSet[hidden]{display:none}
-#wkStrip{display:flex;justify-content:space-between;gap:4px;margin:10px 0 4px;cursor:pointer}
+#wkStrip{display:flex;align-items:center;gap:2px;width:152px;margin:-10px 0 8px -6px;cursor:pointer}
 #wkStrip[hidden]{display:none}
-#wkStrip .wkd{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
-#wkStrip small{font-size:11px;font-weight:700;opacity:.8}#wkStrip .now small{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .wkc{display:grid;place-items:center;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 35%,transparent);font-style:normal;font-weight:800;aspect-ratio:1;box-sizing:border-box}
-#wkStrip .wkc{width:100%;max-width:44px;font-size:20px}
+#wkStrip .wkc{flex:1 1 0;min-width:0;max-width:20px;font-size:11px;line-height:1;border:1.5px solid color-mix(in srgb,var(--band-ink) 28%,transparent);background:transparent;color:var(--band-ink)}
 .wkc.ok{background:#15803d;border-color:#15803d;color:#fff}.wkc.miss{background:#c62828;border-color:#c62828;color:#fff}.wkc.open{border-color:currentColor;border-style:dashed}
+#wkStrip .wkc.ok{border:0;background:var(--wk-fill,var(--band-ink));color:var(--wk-on,var(--band))}
+/* themes with a dark top bar keep their own colour in the kept days; coloured top bars use their own text colour */
+:root[data-igt=x] #wkStrip,:root[data-theme=dark]:is([data-igt=wa],[data-igt=tg],[data-igt=fb]) #wkStrip{--wk-fill:var(--grad,var(--accent));--wk-on:var(--on-grad,#fff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):is([data-igt=wa],[data-igt=tg],[data-igt=fb]) #wkStrip{--wk-fill:var(--grad,var(--accent));--wk-on:var(--on-grad,#fff)}}
+#wkStrip .wkc.miss{border-color:color-mix(in srgb,var(--band-ink) 60%,transparent);background:color-mix(in srgb,var(--band-ink) 12%,transparent);color:var(--band-ink)}
+#wkStrip .wkc.open{border:1.5px dashed var(--band-ink);background:transparent}
 #igDiary .dsheet{max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
 #igDiary .dsheet>*{flex:none}
 #igDiary .bgbox{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
@@ -3542,10 +3546,17 @@ function bgStrip(){
   var td=todayStr(),start=addDays(td,-parse(td).getDay()),ix=bgIx(c.cur),cache={},h='',i;
   for(i=0;i<7;i++){
     var d=addDays(start,i),mk=d.slice(0,7),m=cache[mk]||(cache[mk]=bgMonth(ix,mk,c.cur,c,td)),x=m.days[+d.slice(8,10)-1];
-    h+='<span class="wkd'+(d===td?' now':'')+'"><small>'+BG_WD[i]+'</small><i class="wkc '+x.state+'" role="img" aria-label="'+BG_WD[i]+': '+bgWord(x.state)+'">'+bgMark(x.state)+'</i></span>';
+    h+='<i class="wkc '+x.state+(d===td?' now':'')+'" role="img" aria-label="'+BG_WD[i]+': '+bgWord(x.state)+'">'+(bgMark(x.state)||BG_WD[i].charAt(0))+'</i>';
   }
-  el.innerHTML=h;el.hidden=false;
+  el.innerHTML=h;el.hidden=false;bgFit();
 }
+/* the row always ends before the theme and tools box, on narrow phones the circles get smaller */
+function bgFit(){
+  var el=document.getElementById('wkStrip'),box=document.querySelector('.band .hbtns');if(!el||el.hidden||!box)return;
+  var room=box.getBoundingClientRect().left-el.getBoundingClientRect().left-6;
+  el.style.width=room>0?Math.min(152,Math.floor(room))+'px':'';
+}
+window.addEventListener('resize',bgFit);
 function bgBar(label,used,of,cur,over){var p=of>0?Math.min(100,Math.round(used*100/of)):0;return '<div class="bgb"><div><span>'+label+'</span><b>'+money(used,cur)+' / '+money(of,cur)+'</b></div><div class="bgt"><i class="'+(over?'bad':'')+'" style="width:'+p+'%"></i></div></div>'}
 function bgAdvice(m,t,cur){
   if(!(m.basis>0))return 'Add your income and I will make your budget.';
