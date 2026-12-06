@@ -666,13 +666,14 @@ body{font-family:var(--font-body)}button,input,select,textarea{font-family:inher
 #igDiary .dytabs button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 #igDiary .dywk{display:flex;justify-content:space-between;gap:4px}
 #igDiary .dywd{flex:1;min-width:0;height:36px;padding:0;color:var(--ink);display:flex;align-items:center;overflow:hidden;border:1.5px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;font:inherit;font-weight:800}
-#igDiary .dywd .dyn{flex:1;text-align:center;font-size:10.5px;padding-left:3px;font-style:normal}
-#igDiary .dywd .dyc{width:19px;align-self:stretch;display:grid;place-items:center;border-left:1.5px solid var(--line);font-style:normal;font-size:12px;font-weight:900}
-#igDiary .dywd .dyc.ok{background:color-mix(in srgb,#15803d 24%,transparent);color:#15803d}
-#igDiary .dywd .dyc.miss{background:color-mix(in srgb,var(--exp,#ef4444) 24%,transparent);color:var(--exp,#ef4444)}
+#igDiary .dywd{justify-content:center;gap:2px;padding:0 3px}
+#igDiary .dywd .dyn{font-size:10.5px;font-style:normal}
+#igDiary .dywd .dyc{display:inline-block;font-style:normal;font-size:12px;font-weight:900;line-height:1}
+#igDiary .dywd .dyc.ok{color:#15803d}
+#igDiary .dywd .dyc.miss{color:var(--exp,#ef4444)}
 #igDiary .dywd.open{border:1.5px dashed var(--accent)}
 #igDiary .dywd.sel{background:var(--grad,var(--accent));color:var(--on-grad,#fff);border-color:transparent}
-#igDiary .dywd.sel .dyc{border-left-color:rgba(128,128,128,.55);background:rgba(255,255,255,.28);color:var(--on-grad,#fff)}
+#igDiary .dywd.sel .dyc{color:var(--on-grad,#fff)}
 #igDiary .dycard{background:var(--surface-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px}
 #igDiary .dyct{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
 #igDiary .dyhero{flex-direction:row;align-items:center;gap:10px}
