@@ -659,6 +659,41 @@ body{font-family:var(--font-body)}button,input,select,textarea{font-family:inher
 #igDiary .bgcal .wkc{width:100%;max-width:42px;font-size:15px;position:relative;line-height:1}#igDiary .bgcal em{font-style:normal;font-size:10px;font-weight:600;display:block;text-align:center}#igDiary .bgcal .wkc{align-content:center}
 #igDiary .bgach{display:grid;grid-template-columns:1fr 1fr;gap:8px}#igDiary .bgach span{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:650;opacity:.55}#igDiary .bgach span.got{opacity:1;border-style:solid;background:var(--hover)}#igDiary .bgach small{display:block;font-size:11px;font-weight:600;opacity:.8}
 #igSet .bgrule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#igSet .bgrule label{font-size:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}#igSet .bgrule input{width:100%;box-sizing:border-box}
+#igDiary .dsheet{max-height:92vh;max-height:92dvh;padding-top:14px}
+#igDiary .dhead{align-items:center}#igDiary .dhead b{font-size:22px}
+#igDiary .dyx{border:0;background:var(--hover);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer}
+#igDiary .dytabs{display:flex;gap:8px}#igDiary .dytabs button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;padding:6px}
+#igDiary .dytabs button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+#igDiary .dywk{display:flex;justify-content:space-between;gap:4px}
+#igDiary .dywd{flex:1;max-width:46px;background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit}
+#igDiary .dyc{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-style:normal;font-weight:800;font-size:16px;box-sizing:border-box}
+#igDiary .dyc.ok{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+#igDiary .dyc.miss{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+#igDiary .dyc.open{border:2px dashed var(--accent)}
+#igDiary .dywd.sel .dyc{outline:2px solid var(--ink);outline-offset:2px}#igDiary .dywd small{font-size:11px;opacity:.7}#igDiary .dywd.sel small{opacity:1;font-weight:800}
+#igDiary .dycard{background:var(--surface-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px}
+#igDiary .dyct{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+#igDiary .dyhero{flex-direction:row;align-items:center;gap:10px}
+#igDiary .dyring{position:relative;display:grid;place-items:center;width:136px;flex:none}#igDiary .dyring svg{width:136px;transform:rotate(-90deg)}
+#igDiary .dyring circle{fill:none;stroke-width:11}#igDiary .dyring .t{stroke:var(--line)}#igDiary .dyring .p{stroke:var(--accent);stroke-linecap:round}#igDiary .dyring .p.bad{stroke:var(--exp,#ef4444)}
+#igDiary .dyring>div{position:absolute;text-align:center;display:flex;flex-direction:column}#igDiary .dyring b{font-size:24px;line-height:1.1}#igDiary .dyring small{font-size:11px;opacity:.75}
+#igDiary .dyside{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}#igDiary .dyside>div{background:var(--hover);border-radius:10px;padding:6px 9px;display:flex;flex-direction:column}#igDiary .dyside small{font-size:11px;opacity:.75}#igDiary .dyside b{font-size:14px}
+#igDiary .dyadv{border-radius:16px;padding:11px 13px;background:color-mix(in srgb,var(--accent) 14%,var(--surface-2));display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600;line-height:1.4}#igDiary .dyadv b{font-size:15px}
+#igDiary .dyadv.warn{background:color-mix(in srgb,var(--exp,#ef4444) 16%,var(--surface-2))}
+#igDiary .dybc{display:flex;gap:6px;height:96px;align-items:flex-end;margin-bottom:18px}
+#igDiary .dycol{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;opacity:.6}#igDiary .dycol.sel{opacity:1}
+#igDiary .dycol u{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--accent);text-decoration:none}#igDiary .dycol u.bad{background:var(--exp,#ef4444)}
+#igDiary .dycol small{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:11px}
+#igDiary .dylim{position:absolute;left:-2px;right:-2px;border-top:1.5px dashed #f59e0b;z-index:1}
+#igDiary .dycr{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;gap:8px;align-items:center;font-size:13px}
+#igDiary .dytrk{height:7px;border-radius:9px;background:var(--line);overflow:hidden}#igDiary .dytrk i{display:block;height:100%;background:var(--accent)}
+#igDiary .dytg{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--hover)}#igDiary .dymut,#igDiary .dycmpt{font-size:12px;opacity:.75;line-height:1.4}
+#igDiary .dymn{display:flex;align-items:center;gap:8px}#igDiary .dymn button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}#igDiary .dymn button:disabled{opacity:.35}
+#igDiary .dymn select{flex:1;min-width:0;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;text-align:center;text-align-last:center;padding:0 12px}
+#igDiary .dygr{display:flex;justify-content:space-around;gap:4px}#igDiary .dygg{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-width:0}#igDiary .dygg small{font-size:10.5px;opacity:.75}
+#igDiary .dygg .gt{fill:none;stroke:var(--line);stroke-width:8}#igDiary .dygg .gx{fill:var(--ink);font-size:15px;font-weight:700}
+#igDiary .dycmp{display:grid;grid-template-columns:1fr auto 76px;gap:8px;font-size:14px}#igDiary .dycmp em{font-style:normal;text-align:right;font-weight:700;font-size:13px}#igDiary .dycmp em.dyprev{font-weight:500;opacity:.65}
+#igDiary .dyin{display:flex;gap:10px;align-items:center}#igDiary .dyin>span{width:34px;height:34px;flex:none;border-radius:10px;background:var(--hover);display:grid;place-items:center;font-size:18px}#igDiary .dyin small{display:block;opacity:.75;font-size:12px}#igDiary .dyin b{font-size:13px}
 #igDiary[hidden]{display:none}
 #igDiary{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;justify-content:flex-end}
 #igDiary .dsc{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 55%,transparent)}
@@ -1500,7 +1535,7 @@ html body .tab[aria-current=page]:not([data-tab=entry])::after{display:none}
 <div id="tip" role="tooltip"></div>
 <button type="button" class="lfab afab away" id="afab" aria-label="New entry"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button type="button" class="lfab" id="lfab" aria-label="Open chat list: people, categories and accounts"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 7h6M16 12h6M16 17h6"/></svg></button>
-<div id="igDiary" role="dialog" aria-modal="true" aria-label="Daily diary" hidden></div>
+<div id="igDiary" role="dialog" aria-modal="true" aria-label="Wallet Diary" hidden></div>
 <div id="igChats" hidden><div class="sbar"><button type="button" id="chatsBack" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ct"><b>Transaction chats</b><small id="lallsub"></small></div></div><div class="cw"><input id="lallq" type="search" placeholder="Search a name, category or account" autocomplete="off"><div id="lflt"></div><div id="lallList"></div></div></div>
 <div id="toast" role="status"></div>
 <div id="rtoast" role="status" aria-live="polite"></div>
@@ -3546,7 +3581,7 @@ function bgStrip(){
   var td=todayStr(),start=addDays(td,-parse(td).getDay()),ix=bgIx(c.cur),cache={},h='',i;
   for(i=0;i<7;i++){
     var d=addDays(start,i),mk=d.slice(0,7),m=cache[mk]||(cache[mk]=bgMonth(ix,mk,c.cur,c,td)),x=m.days[+d.slice(8,10)-1];
-    h+='<i class="wkc '+x.state+(d===td?' now':'')+'" role="img" aria-label="'+BG_WD[i]+': '+bgWord(x.state)+'">'+(bgMark(x.state)||BG_WD[i].charAt(0))+'</i>';
+    h+='<i data-d="'+d+'" class="wkc '+x.state+(d===td?' now':'')+'" role="img" aria-label="'+BG_WD[i]+': '+bgWord(x.state)+'">'+(bgMark(x.state)||BG_WD[i].charAt(0))+'</i>';
   }
   el.innerHTML=h;el.hidden=false;bgFit();
 }
@@ -3565,35 +3600,102 @@ function bgAdvice(m,t,cur){
   if(t.spent>0)return 'You can still spend '+money(bgRnd(t.limit-t.spent,cur),cur)+' today and keep your streak.';
   return 'Spend up to '+money(t.limit,cur)+' today to keep your streak.';
 }
-/* the budget part of the diary popup */
-function bgDiaryHtml(){
-  var c=bgGet();
-  if(!c.on)return '<div class="bgbox"><div class="dmuted">Want a daily spending limit and streaks? Turn on Budget &amp; streak in Settings, Diary.</div><button type="button" class="bgbtn" data-dy="bgon">Turn on Budget &amp; streak</button></div>';
-  var cur=BGV.cur||c.cur,td=todayStr(),now=td.slice(0,7),ix=bgIx(cur),m=bgMonth(ix,now,cur,c,td),t=m.days[+td.slice(8,10)-1];
-  var hs=bgHistory(ix,cur,c,td,function(k){return bgSaved(k,cur)});
-  var h='<div class="bgbox"><div class="bgtop"><div class="seg2" role="group" aria-label="Currency">'+['OMR','INR'].map(function(k){return '<button type="button" data-dy="bgcur" data-c="'+k+'" aria-pressed="'+(k===cur)+'">'+(k==='INR'?'₹ INR':'OMR')+'</button>'}).join('')+'</div><div class="bgfire">🔥 <b>'+hs.cur+'</b><small>best '+hs.best+'</small></div></div>';
-  h+='<div class="bgas">'+esc(bgAdvice(m,t,cur))+'</div>';
-  if(m.basis>0){
-    var rest=m.days.length-+td.slice(8,10),tm=rest>0?Math.max(0,bgFloor((m.budget-m.spent)/rest,cur)):0;
-    h+='<div class="bg3"><div><small>Today’s limit</small><b>'+money(t.limit,cur)+'</b></div><div><small>Spent today</small><b class="'+(t.state==='miss'?'neg':'')+'">'+money(t.spent,cur)+'</b></div><div><small>'+(rest?'Tomorrow':'Days left')+'</small><b>'+(rest?money(tm,cur):'0')+'</b></div></div>';
-    h+='<div class="dmuted">Rule '+m.rule.join(' / ')+' on income '+money(m.basis,cur)+(m.fromPrev?' (last month’s, until this month’s income is added)':'')+'</div>';
-    h+=bgBar('Daily spending '+m.rule[1]+'%',m.spent,m.budget,cur,m.spent>m.budget)+bgBar('Needs '+m.rule[0]+'%',m.needs,m.needsBudget,cur,m.needs>m.needsBudget);
-    var sv=bgSaved(now,cur);
-    h+=bgBar('Savings '+m.rule[2]+'%',sv,m.saveTarget,cur,false)+'<div class="bgsv"><input id="bgSv" type="number" inputmode="decimal" min="0" step="any" aria-label="Money set aside this month, without SIP" placeholder="Set aside (without SIP)" value="'+(c.sv[cur+now]||'')+'"><button type="button" class="bgbtn" data-dy="bgsave">Save</button></div><div class="dmuted">SIP entries are counted by themselves.</div>';
+/* ---------- Wallet Diary: Select Day and Monthly Overview ---------- */
+function dyCard(t,b){return '<div class="dycard">'+(t?'<div class="dyct">'+t+'</div>':'')+b+'</div>'}
+function dyPct(a,b){return b>0?Math.round(a*100/b):0}
+function dyInfo(ix,c,cur,d,td,cache){var k=d.slice(0,7),m=cache[k]||(cache[k]=bgMonth(ix,k,cur,c,td));return m.days[+d.slice(8,10)-1]}
+function dyDelta(a,b,upGood){
+  if(!(b>0))return '<em>–</em>';var p=Math.round((a-b)*100/b);if(!p)return '<em>0%</em>';
+  return '<em class="'+((upGood?p>0:p<0)?'pos':'neg')+'">'+(p>0?'▲ ':'▼ ')+Math.abs(p)+'%</em>';
+}
+function dyGauge(p,col,label,val){
+  var c=213.6,q=Math.max(0,Math.min(100,p));
+  return '<div class="dygg"><svg viewBox="0 0 80 80" width="74" height="74" role="img" aria-label="'+esc(label)+' '+p+' percent used"><circle cx="40" cy="40" r="34" class="gt"/><circle cx="40" cy="40" r="34" fill="none" stroke="'+col+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(c*q/100).toFixed(1)+' '+c+'" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" class="gx">'+p+'%</text></svg><b>'+esc(label)+'</b><small>'+val+'</small></div>';
+}
+function dyIns(ic,t,s){return '<div class="dyin"><span aria-hidden="true">'+ic+'</span><div><b>'+t+'</b><small>'+s+'</small></div></div>'}
+/* Select Day: the last seven days, one tap each */
+function dyDayHtml(c,cur,ix,td){
+  var day=BGV.day,cache={},x=dyInfo(ix,c,cur,day,td,cache),y=dyInfo(ix,c,cur,addDays(day,-1),td,cache),start=addDays(td,-6),i,d,z,days=[],mx=0,
+      h='<div class="dywk" role="group" aria-label="Pick a day">';
+  for(i=0;i<7;i++){
+    d=addDays(start,i);z=dyInfo(ix,c,cur,d,td,cache);days.push({d:d,z:z});mx=Math.max(mx,z.spent,z.limit);
+    h+='<button type="button" class="dywd'+(d===day?' sel':'')+'" data-dy="day" data-d="'+d+'" aria-pressed="'+(d===day)+'" aria-label="'+esc(F_LEDG.format(parse(d)))+': '+bgWord(z.state)+'"><i class="dyc '+z.state+'">'+(bgMark(z.state)||BG_WD[parse(d).getDay()].charAt(0))+'</i><small>'+(+d.slice(8,10))+'</small></button>';
   }
-  /* month history */
-  var mk=BGV.mk||now,first=ix.first?ix.first.slice(0,7):now,v=bgMonth(ix,mk,cur,c,td),ok=0,miss=0;
-  v.days.forEach(function(d){if(d.state==='ok')ok++;else if(d.state==='miss')miss++});
-  h+='<div class="bgnav"><button type="button" data-dy="bgprev" aria-label="Previous month"'+(mk<=first?' disabled':'')+'>‹</button><b>'+esc(monthLabel(mk))+'</b><button type="button" data-dy="bgnext" aria-label="Next month"'+(mk>=now?' disabled':'')+'>›</button></div>';
-  h+='<div class="bgcal">'+BG_WD.map(function(w){return '<small>'+w+'</small>'}).join('');
-  var lead=parse(mk+'-01').getDay(),i;for(i=0;i<lead;i++)h+='<span></span>';
-  v.days.forEach(function(d,i){h+='<span class="wkc '+d.state+'" role="img" aria-label="'+(i+1)+': '+bgWord(d.state)+'" title="Limit '+esc(money(d.limit,cur))+', spent '+esc(money(d.spent,cur))+'"><em>'+(i+1)+'</em>'+bgMark(d.state)+'</span>'});
-  h+='</div><div class="bg3"><div><small>Days kept</small><b>'+ok+'</b></div><div><small>Days over</small><b>'+miss+'</b></div><div><small>Success</small><b>'+(ok+miss?Math.round(ok*100/(ok+miss))+'%':'–')+'</b></div></div>';
-  if(v.basis>0)h+=bgBar('Daily spending',v.spent,v.budget,cur,v.spent>v.budget)+bgBar('Needs',v.needs,v.needsBudget,cur,v.needs>v.needsBudget)+bgBar('Savings',bgSaved(mk,cur),v.saveTarget,cur,false);
-  var top=Object.keys(v.cats).sort(function(a,b){return v.cats[b]-v.cats[a]}).slice(0,3);
-  if(top.length)h+='<div class="dtag">Top daily spending</div>'+top.map(function(k){return '<div class="bgrow"><span>'+esc(k)+'</span><b>'+money(bgRnd(v.cats[k],cur),cur)+'</b></div>'}).join('');
-  h+='<div class="dtag">Achievements</div><div class="bgach">'+bgBadges(hs).map(function(a){return '<span class="'+(a[1]?'got':'')+'">'+(a[1]?'🏆 ':'🔒 ')+a[0]+'<small>'+(a[1]?'Achieved':'Not yet')+'</small></span>'}).join('')+'</div></div>';
+  h+='</div>';
+  mx=mx||1;
+  var mon=cache[day.slice(0,7)],tag=day===td?'Today':day===addDays(td,-1)?'Yesterday':BG_WD[parse(day).getDay()],
+      lim=x.limit,sp=x.spent,left=bgRnd(lim-sp,cur),over=lim>0&&sp>lim+1e-9,fr=lim>0?Math.min(1,sp/lim):(sp>0?1:0),
+      hasB=x.state!=='none'||lim>0,vs;
+  if(y.state==='none'&&!(y.spent>0))vs='<b>–</b>';
+  else{var df=bgRnd(sp-y.spent,cur);vs='<b class="'+(df>0?'neg':'pos')+'">'+(df>0?'▲ ':df<0?'▼ ':'')+fnum(Math.abs(df),cur)+'</b>'}
+  var adv=!hasB?(ix.first&&day<ix.first?'Nothing was recorded before your first entry.':'No budget for this day. Add income (this or last month) to get a daily limit.')
+    :day===td?bgAdvice(mon,x,cur):x.state==='ok'?'Budget kept. You stayed within the limit.':'Over the limit by '+money(bgRnd(sp-lim,cur),cur)+'.';
+  h+='<div class="dycard dyhero"><div class="dyring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="t"/><circle cx="60" cy="60" r="50" class="p'+(over?' bad':'')+'" stroke-dasharray="'+(fr*314.16).toFixed(1)+' 314.16"/></svg><div><small>'+esc(tag)+'</small><b>'+(hasB?fnum(Math.abs(left),cur):'–')+'</b><small>'+(hasB?(over?'over limit':'left')+' · '+cur:'no budget')+'</small></div></div>'+
+    '<div class="dyside"><div><small>Limit</small><b>'+(hasB?money(lim,cur):'–')+'</b></div><div><small>Spent</small><b class="'+(over?'neg':'')+'">'+money(sp,cur)+'</b></div><div><small>vs yesterday</small>'+vs+'</div></div></div>';
+  h+='<div class="dyadv'+(over?' warn':'')+'">'+esc(adv)+'</div>';
+  h+=dyCard('This week · spent vs limit','<div class="dybc">'+days.map(function(o){var z=o.z;
+    return '<div class="dycol'+(o.d===day?' sel':'')+'">'+(z.limit>0?'<span class="dylim" style="bottom:'+(z.limit/mx*100).toFixed(1)+'%"></span>':'')+'<u class="'+(z.limit>0&&z.spent>z.limit+1e-9?'bad':'')+'" style="height:'+Math.max(z.spent/mx*100,3).toFixed(1)+'%"></u><small>'+BG_WD[parse(o.d).getDay()].charAt(0)+'</small></div>'}).join('')+'</div>');
+  var rows=(ix.m[day.slice(0,7)]||[]).filter(function(it){return it.date===day&&it.type!=='income'}),cat={},tot=0;
+  rows.forEach(function(it){cat[it.category]=(cat[it.category]||0)+it.amount;tot+=it.amount});
+  var ks=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}),top=ks.length?cat[ks[0]]:1;
+  h+=dyCard('Where it went'+(ks.length?' · '+money(bgRnd(tot,cur),cur):''),ks.length?ks.map(function(k){
+    return '<div class="dycr"><span>'+esc(k)+(c.nd.indexOf(k)>-1?' <small class="dytg">Needs</small>':'')+'</span><span class="dytrk"><i style="width:'+Math.max(4,Math.round(cat[k]*100/top))+'%"></i></span><b>'+money(bgRnd(cat[k],cur),cur)+'</b></div>'}).join('')+'<small class="dymut">'+rows.length+' entr'+(rows.length===1?'y':'ies')+'. Needs do not touch the daily limit.</small>':'<div class="dymut">Nothing spent on this day.</div>');
   return h;
+}
+/* Monthly Overview: any month from your first entry */
+function dyMonthHtml(c,cur,ix,td,hs){
+  var now=td.slice(0,7),first=ix.first?ix.first.slice(0,7):now,mk=BGV.mk||now;
+  if(mk>now)mk=now;if(mk<first)mk=first;BGV.mk=mk;
+  var m=bgMonth(ix,mk,cur,c,td),pk=bgPrevMk(mk),p=bgMonth(ix,pk,cur,c,td),opts='',k=first,list=[],g=0;
+  while(k<=now&&g++<600){list.push(k);k=bgNextMk(k)}
+  list.reverse().forEach(function(q){opts+='<option value="'+q+'"'+(q===mk?' selected':'')+'>'+esc(monthLabel(q))+'</option>'});
+  var h='<div class="dymn"><button type="button" data-dy="bgprev" aria-label="Previous month"'+(mk<=first?' disabled':'')+'>‹</button><select id="dyMk" aria-label="Select month">'+opts+'</select><button type="button" data-dy="bgnext" aria-label="Next month"'+(mk>=now?' disabled':'')+'>›</button></div>';
+  function kept(o){var a=0,b=0;o.days.forEach(function(d){if(d.state==='ok')a++;else if(d.state==='miss')b++});return [a,b]}
+  var kc=kept(m),kp=kept(p),spentAll=bgRnd(m.spent+m.needs,cur),spentP=bgRnd(p.spent+p.needs,cur),sv=bgSaved(mk,cur),svP=bgSaved(pk,cur),cm=mk===now,
+      used=dyPct(m.spent,m.budget),elapsed=cm?Math.round(+td.slice(8,10)*100/m.days.length):100,at,as,warn=false;
+  if(!(m.basis>0)){at='No budget yet';as='Add your income and I will make your budget.'}
+  else if(m.spent>m.budget){at=cm?'Daily budget used up':'Month went over budget';as='Daily spending '+money(m.spent,cur)+' of '+money(m.budget,cur)+'.';warn=true}
+  else if(!cm){at='Month kept within budget 👍';as='Daily spending '+used+'% of the budget.'}
+  else if(used<=elapsed+5){at='You are on plan 👍';as='Daily spending is '+used+'% used with '+(100-elapsed)+'% of the month left.'}
+  else{at='A little fast';as='Daily spending is '+used+'% used but only '+elapsed+'% of the month has passed.';warn=true}
+  h+='<div class="dyadv'+(warn?' warn':'')+'"><b>'+at+'</b><span>'+esc(as)+'</span></div>';
+  h+=dyCard('Income '+money(m.income,cur)+(m.fromPrev?' (plan uses last month’s)':''),
+    '<div class="dycmpt">'+(cm?'Last column is '+esc(monthLabel(pk))+' (full month). This month is not finished, so no % is shown.':'Change compared with '+esc(monthLabel(pk)))+'</div>'+
+    [['Income',m.income,p.income,true],['Spent',spentAll,spentP,false],['Saved',sv,svP,true]].map(function(r){return '<div class="dycmp"><span>'+r[0]+'</span><b>'+fnum(r[1],cur)+'</b>'+(cm?'<em class="dyprev">'+fnum(r[2],cur)+'</em>':dyDelta(r[1],r[2],r[3]))+'</div>'}).join('')+
+    '<div class="dycmp"><span>Days kept</span><b>'+kc[0]+' / '+(kc[0]+kc[1])+'</b>'+(cm?'<em class="dyprev">'+kp[0]+' / '+(kp[0]+kp[1])+'</em>':kp[0]+kp[1]?dyDelta(kc[0],kp[0],true):'<em>–</em>')+'</div>');
+  h+=dyCard('Plan '+m.rule.join(' / ')+' · income '+money(m.basis,cur),'<div class="dygr">'+dyGauge(dyPct(m.needs,m.needsBudget),'var(--accent)','Needs',fnum(m.needs,cur)+' / '+fnum(m.needsBudget,cur))+dyGauge(dyPct(m.spent,m.budget),'#a855f7','Daily',fnum(m.spent,cur)+' / '+fnum(m.budget,cur))+dyGauge(dyPct(sv,m.saveTarget),'#22c55e','Savings',fnum(sv,cur)+' / '+fnum(m.saveTarget,cur))+'</div>'+
+    '<small class="dymut">Income × '+m.rule.join(' / ')+'. Daily limit = daily budget left ÷ days left.'+(m.fromPrev?' This month has no income yet, so last month’s income is used.':'')+' SIP entries count as savings.</small>'+
+    (cm?'<div class="bgsv"><input id="bgSv" type="number" inputmode="decimal" min="0" step="any" aria-label="Money set aside this month, without SIP" placeholder="Set aside (without SIP)" value="'+(c.sv[cur+now]||'')+'"><button type="button" class="bgbtn" data-dy="bgsave">Save</button></div>':''));
+  var top=Object.keys(m.cats).sort(function(a,b){return m.cats[b]-m.cats[a]})[0],ins='';
+  if(top)ins+=dyIns('🏷️',esc(top)+' is your top daily spend',money(bgRnd(m.cats[top],cur),cur)+', '+dyPct(m.cats[top],m.spent)+'% of daily spending');
+  if(cm){var nx=[3,7,14,30].filter(function(t){return t>hs.best})[0];ins+=dyIns('🔥','Streak '+hs.cur+' day'+(hs.cur===1?'':'s'),'Best '+hs.best+(nx?'. '+Math.max(1,nx-hs.cur)+' more for the next badge':''))}
+  if(ins)h+=dyCard('Insights',ins);
+  h+=dyCard('Achievements','<div class="bgach">'+bgBadges(hs).map(function(a){return '<span class="'+(a[1]?'got':'')+'">'+(a[1]?'🏆 ':'🔒 ')+a[0]+'<small>'+(a[1]?'Achieved':'Not yet')+'</small></span>'}).join('')+'</div>');
+  return h;
+}
+/* the old plain day, used only while Budget & streak is off */
+function dyClassic(day){
+  var nm=String((SET.profile||{}).name||'').trim(),r=diaryDay(day),cs=Object.keys(r),td=todayStr(),tg=day===td?'Today so far':day===addDays(td,-1)?'Yesterday':'',
+      h='<div class="dmuted">'+F_LEDG.format(parse(day))+(tg?' · '+tg:'')+'</div><div class="dmuted">Hi'+(nm?' '+esc(nm):'')+', here is a quick look at your day.</div>';
+  if(!cs.length)h+='<div class="dmuted">Nothing was recorded on this day.</div>';
+  cs.forEach(function(c){var o=r[c],sg=o.net>0?'+':o.net<0?'−':'';
+    if(cs.length>1)h+='<div class="dcur">'+(c==='INR'?'₹ INR':'OMR')+'</div>';
+    h+=diaryRow('inc','Income',money(o.inc,c),'pos')+diaryRow('exp','Spent',money(o.exp,c),'neg')+diaryRow('net','Net for the day',sg+money(Math.abs(o.net),c),o.net>=0?'pos':'neg')+
+       (o.top?diaryRow('top','Most spent on<br><span class="dmuted">'+esc(o.top.k)+'</span>',money(o.top.v,c)):'')+
+       '<div class="dmuted dfoot">'+o.n+' entr'+(o.n===1?'y':'ies')+' · This month so far: '+money(o.mex,c)+' spent</div>'});
+  return h+'<div class="bgbox"><div class="dmuted">Want a daily spending limit and streaks? Turn on Budget &amp; streak.</div><button type="button" class="bgbtn" data-dy="bgon">Turn on Budget &amp; streak</button></div>';
+}
+function renderDiary(){
+  var c=bgGet(),td=todayStr(),old=dEl.querySelector('.dsheet'),keep=!dEl.hidden&&old?old.scrollTop:0,
+      h='<div class="dsc" data-dy="close"></div><div class="dsheet"><div class="dhead"><b>Wallet Diary</b><button type="button" class="dyx" data-dy="close" aria-label="Close diary">✕</button></div>';
+  if(!c.on)h+=dyClassic(BGV.day);
+  else{
+    var cur=BGV.cur||c.cur,ix=bgIx(cur),hs=bgHistory(ix,cur,c,td,function(k){return bgSaved(k,cur)});
+    h+='<div class="dytabs"><button type="button" data-dy="vday" aria-pressed="'+(BGV.view!=='month')+'">📅 Select Day</button><button type="button" data-dy="vmon" aria-pressed="'+(BGV.view==='month')+'">📊 Monthly Overview</button></div>'+
+      '<div class="bgtop"><div class="seg2" role="group" aria-label="Currency">'+['OMR','INR'].map(function(k){return '<button type="button" data-dy="bgcur" data-c="'+k+'" aria-pressed="'+(k===cur)+'">'+(k==='INR'?'₹ INR':'OMR')+'</button>'}).join('')+'</div><div class="bgfire">🔥 <b>'+hs.cur+'</b><small>best '+hs.best+'</small></div></div>'+
+      (BGV.view==='month'?dyMonthHtml(c,cur,ix,td,hs):dyDayHtml(c,cur,ix,td));
+  }
+  dEl.innerHTML=h+'</div>';dEl.hidden=false;dEl.querySelector('.dsheet').scrollTop=keep;
 }
 /* Settings > Diary */
 function bgSetHtml(){
@@ -3634,36 +3736,26 @@ function diaryDay(day){
 var DIC={inc:'<path d="M17 7L7 17M7 9v8h8"/>',exp:'<path d="M7 17L17 7M9 7h8v8"/>',net:'<path d="M5 12h14M12 5v14"/>',top:'<path d="M3 12l9-9h8v8l-9 9z"/><path d="M15 8h.01"/>'};
 function diaryRow(k,label,val,cls){return '<div class="drow"><span class="dic"><svg viewBox="0 0 24 24" aria-hidden="true">'+DIC[k]+'</svg></span><span>'+label+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+val+'</b></div>'}
 function showDiary(day){
-  var nm=String((SET.profile||{}).name||'').trim(),r=diaryDay(day),cs=Object.keys(r),td=todayStr(),
-      tg=day===td?'Today so far':day===addDays(td,-1)?'Yesterday':'';
-  var h='<div class="dsc" data-dy="close"></div><div class="dsheet"><div class="dhead"><b>Daily diary</b><small>'+F_LEDG.format(parse(day))+'</small></div>'+
-    (tg?'<div class="dtag">'+tg+'</div>':'')+
-    '<div class="dmuted">Hi'+(nm?' '+esc(nm):'')+', here is a quick look at your day.</div>';
-  if(!cs.length)h+='<div class="dmuted">Nothing was recorded on this day.</div>';
-  cs.forEach(function(c){var o=r[c],sg=o.net>0?'+':o.net<0?'−':'';
-    if(cs.length>1)h+='<div class="dcur">'+(c==='INR'?'₹ INR':'OMR')+'</div>';
-    h+=diaryRow('inc','Income',money(o.inc,c),'pos')+diaryRow('exp','Spent',money(o.exp,c),'neg')+
-       diaryRow('net','Net for the day',sg+money(Math.abs(o.net),c),o.net>=0?'pos':'neg')+
-       (o.top?diaryRow('top','Most spent on<br><span class="dmuted">'+esc(o.top.k)+'</span>',money(o.top.v,c)):'')+
-       '<div class="dmuted dfoot">'+o.n+' entr'+(o.n===1?'y':'ies')+' · This month so far: '+money(o.mex,c)+' spent</div>'});
-  var old=dEl.querySelector('.dsheet'),keep=!dEl.hidden&&old?old.scrollTop:0;
+  var td=todayStr(),lo=addDays(td,-6);
+  if(day>td)day=td;if(day<lo)day=lo;
   if(dEl.hidden){BGV.cur='';BGV.mk=''}
-  BGV.day=day;
-  dEl.innerHTML=h+bgDiaryHtml()+'<button type="button" class="btn2" data-dy="close">OK</button></div>';
-  dEl.hidden=false;
-  dEl.querySelector('.dsheet').scrollTop=keep;
+  BGV.day=day;BGV.view='day';renderDiary();
 }
 dEl.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-dy]');if(!b)return;var k=b.dataset.dy,c=bgGet(),cur=BGV.cur||c.cur,now=curMk();
   if(k==='close'){dEl.hidden=true;return}
   if(k==='bgon'){c.on=true;bgSave()}
   else if(k==='bgcur')BGV.cur=b.dataset.c;
+  else if(k==='day')BGV.day=b.dataset.d;
+  else if(k==='vday')BGV.view='day';
+  else if(k==='vmon')BGV.view='month';
   else if(k==='bgprev')BGV.mk=bgPrevMk(BGV.mk||now);
   else if(k==='bgnext')BGV.mk=bgNextMk(BGV.mk||now);
   else if(k==='bgsave'){var v=+document.getElementById('bgSv').value;if(v>0&&v<1e10)c.sv[cur+now]=bgRnd(v,cur);else delete c.sv[cur+now];bgSave()}
-  showDiary(BGV.day);
+  renderDiary();
 });
-document.getElementById('wkStrip').addEventListener('click',function(e){e.stopPropagation();showDiary(todayStr())});
+dEl.addEventListener('change',function(ev){if(ev.target.id==='dyMk'){BGV.mk=ev.target.value;renderDiary()}});
+document.getElementById('wkStrip').addEventListener('click',function(e){e.stopPropagation();var t=e.target.closest('[data-d]');showDiary(t?t.dataset.d:todayStr())});
 function diaryBtnPaint(){var b=document.getElementById('igDiaryBtn');if(b)b.hidden=DRHIDE;document.documentElement.classList.toggle('dyon',!DRHIDE)}
 document.getElementById('igDiaryBtn').addEventListener('click',function(e){e.stopPropagation();showDiary(todayStr())});
 diaryBtnPaint();
