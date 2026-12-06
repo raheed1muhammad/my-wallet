@@ -665,12 +665,14 @@ body{font-family:var(--font-body)}button,input,select,textarea{font-family:inher
 #igDiary .dytabs{display:flex;gap:8px}#igDiary .dytabs button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;padding:6px}
 #igDiary .dytabs button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 #igDiary .dywk{display:flex;justify-content:space-between;gap:4px}
-#igDiary .dywd{flex:1;max-width:46px;background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit}
-#igDiary .dyc{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-style:normal;font-weight:800;font-size:16px;box-sizing:border-box}
-#igDiary .dyc.ok{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-#igDiary .dyc.miss{background:color-mix(in srgb,var(--ink) 14%,transparent)}
-#igDiary .dyc.open{border:2px dashed var(--accent)}
-#igDiary .dywd.sel .dyc{outline:2px solid var(--ink);outline-offset:2px}#igDiary .dywd small{font-size:11px;opacity:.7}#igDiary .dywd.sel small{opacity:1;font-weight:800}
+#igDiary .dywd{flex:1;min-width:0;height:36px;padding:0;color:var(--ink);display:flex;align-items:center;overflow:hidden;border:1.5px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;font:inherit;font-weight:800}
+#igDiary .dywd .dyn{flex:1;text-align:center;font-size:10.5px;padding-left:3px;font-style:normal}
+#igDiary .dywd .dyc{width:19px;align-self:stretch;display:grid;place-items:center;border-left:1.5px solid var(--line);font-style:normal;font-size:12px;font-weight:900}
+#igDiary .dywd .dyc.ok{background:color-mix(in srgb,#15803d 24%,transparent);color:#15803d}
+#igDiary .dywd .dyc.miss{background:color-mix(in srgb,var(--exp,#ef4444) 24%,transparent);color:var(--exp,#ef4444)}
+#igDiary .dywd.open{border:1.5px dashed var(--accent)}
+#igDiary .dywd.sel{background:var(--grad,var(--accent));color:var(--on-grad,#fff);border-color:transparent}
+#igDiary .dywd.sel .dyc{border-left-color:rgba(128,128,128,.55);background:rgba(255,255,255,.28);color:var(--on-grad,#fff)}
 #igDiary .dycard{background:var(--surface-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px}
 #igDiary .dyct{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
 #igDiary .dyhero{flex-direction:row;align-items:center;gap:10px}
@@ -3642,7 +3644,7 @@ function dyDayHtml(c,cur,ix,td){
       h='<div class="dywk" role="group" aria-label="Pick a day">';
   for(i=0;i<7;i++){
     d=addDays(start,i);z=dyInfo(ix,c,cur,d,td,cache);days.push({d:d,z:z});mx=Math.max(mx,z.spent,z.limit);
-    h+='<button type="button" class="dywd'+(d===day?' sel':'')+'" data-dy="day" data-d="'+d+'" aria-pressed="'+(d===day)+'" aria-label="'+esc(F_LEDG.format(parse(d)))+': '+bgWord(z.state)+'"><i class="dyc '+z.state+'">'+(bgMark(z.state)||BG_WD[parse(d).getDay()].charAt(0))+'</i><small>'+(+d.slice(8,10))+'</small></button>';
+    h+='<button type="button" class="dywd'+(z.state==='open'?' open':'')+(d===day?' sel':'')+'" data-dy="day" data-d="'+d+'" aria-pressed="'+(d===day)+'" aria-label="'+esc(F_LEDG.format(parse(d)))+': '+bgWord(z.state)+'"><i class="dyn">'+BG_WD[parse(d).getDay()]+'</i><i class="dyc '+z.state+'">'+bgMark(z.state)+'</i></button>';
   }
   h+='</div>';
   mx=mx||1;
