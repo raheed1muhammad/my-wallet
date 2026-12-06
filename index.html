@@ -695,6 +695,29 @@ body{font-family:var(--font-body)}button,input,select,textarea{font-family:inher
 #igDiary .dycmp{display:grid;grid-template-columns:1fr auto 76px;gap:8px;font-size:14px}#igDiary .dycmp em{font-style:normal;text-align:right;font-weight:700;font-size:13px}#igDiary .dycmp em.dyprev{font-weight:500;opacity:.65}
 #igDiary .dyin{display:flex;gap:10px;align-items:center}#igDiary .dyin>span{width:34px;height:34px;flex:none;border-radius:10px;background:var(--hover);display:grid;place-items:center;font-size:18px}#igDiary .dyin small{display:block;opacity:.75;font-size:12px}#igDiary .dyin b{font-size:13px}
 #igDiary[hidden]{display:none}
+/* date and month picker (one shared sheet) */
+input[type=date][data-dp],input[type=month][data-dp]{cursor:pointer}
+#dpk{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;justify-content:flex-end}
+#dpk[hidden]{display:none}
+#dpk .dpbk{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#dpk .dpsh{position:relative;max-width:420px;width:100%;margin:0 auto;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;max-height:96vh;max-height:96dvh;overflow-y:auto;animation:dup .3s ease both}
+#dpk .dph{display:flex;justify-content:space-between;align-items:center;gap:8px}#dpk .dph b{font-size:17px}
+#dpk .dpp{background:var(--grad,var(--accent));color:var(--on-grad,#fff);padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap}
+#dpk .dpc{display:flex;gap:6px;flex-wrap:wrap}
+#dpk .dpc button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:0 14px;min-height:36px;font-weight:700;font-size:13px;cursor:pointer}
+#dpk .dpc button[aria-pressed=true]{background:var(--grad,var(--accent));color:var(--on-grad,#fff);border-color:transparent}
+#dpk .dpc .dpx{margin-left:auto;border-color:transparent;opacity:.75}
+#dpk .dpm{display:flex;justify-content:space-between;align-items:center}#dpk .dpm b{font-size:15px}
+#dpk .dpm button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+#dpk .dpw,#dpk .dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;justify-items:center;text-align:center}
+#dpk .dpw small{font-size:11px;opacity:.6}
+#dpk .dpg button{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;border:1.5px solid transparent;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0}
+#dpk .dpg button.now,#dpk .dpq button.now{border:1.5px dashed var(--accent)}
+#dpk .dpg button.sel,#dpk .dpq button.sel{background:var(--grad,var(--accent));color:var(--on-grad,#fff);font-weight:800;border-color:transparent}
+#dpk .dpq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#dpk .dpq button{min-height:48px;border-radius:99px;border:1.5px solid transparent;background:var(--surface-2);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#dpk .dpd{border:0;border-radius:99px;min-height:48px;background:var(--grad,var(--accent));color:var(--on-grad,#fff);font-weight:800;font-size:15px;cursor:pointer;margin-top:2px}
+#dpk button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #igDiary{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;justify-content:flex-end}
 #igDiary .dsc{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 55%,transparent)}
 #igDiary .dsheet{position:relative;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box;background:var(--surface);color:var(--ink);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;animation:dup .35s ease both}
@@ -5867,6 +5890,63 @@ document.getElementById('home').addEventListener('click',function(ev){
 function catChips(){var s=document.getElementById('cat'),h=document.getElementById('catchips');if(!s||!h)return;
   h.innerHTML=Array.prototype.map.call(s.options,function(o){return '<button type="button" class="chipbtn" data-v="'+esc(o.value)+'" aria-pressed="'+(o.value===s.value)+'">'+catIcon(o.value)+'<span>'+esc(o.textContent)+'</span></button>'}).join('')}
 
+/* date and month picker: one sheet for every date and month field. The real field stays in the page and keeps the saved value, so the rest of the app reads it as before */
+var DPK={st:null,MS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MN:['January','February','March','April','May','June','July','August','September','October','November','December'],WD:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],OPT:{'sf-end':1,'se-end':1,'rec-end':1,egBy:1,gnBy:1,ffrom:1,fto:1}};
+var dpEl=document.createElement('div');dpEl.id='dpk';dpEl.hidden=true;document.body.appendChild(dpEl);
+function dpP(n){return (n<10?'0':'')+n}
+function dpS(y,m,d){return y+'-'+dpP(m+1)+'-'+dpP(d)}
+function dpNow(k){var t=new Date();if(k)t.setDate(t.getDate()+k);return dpS(t.getFullYear(),t.getMonth(),t.getDate())}
+function dpMk(k){var t=new Date();t.setDate(1);t.setMonth(t.getMonth()+k);return t.getFullYear()+'-'+dpP(t.getMonth()+1)}
+function dpParse(v,mode){var r=mode==='month'?/^(\d{4})-(\d{2})$/.exec(v||''):/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return r?{y:+r[1],m:+r[2]-1,d:+(r[3]||1)}:null}
+function dpInp(){var s=DPK.st;if(!s)return null;if(s.el.isConnected)return s.el;return (s.id&&document.getElementById(s.id))||(s.pj&&document.querySelector('[data-pj]'))||null}
+function dpOpen(inp){
+  var mode=inp.type==='month'?'month':'date',v=dpParse(inp.value,mode),n=dpParse(mode==='month'?dpMk(0):dpNow(0),mode);
+  DPK.st={el:inp,id:inp.id||'',pj:inp.hasAttribute('data-pj'),mode:mode,sel:v?inp.value:'',y:(v||n).y,m:(v||n).m,opt:!!(DPK.OPT[inp.id]),prev:document.activeElement};
+  dpPaint();dpEl.hidden=false;
+  var f=dpEl.querySelector('.sel')||dpEl.querySelector('.dpd');if(f)try{f.focus({preventScroll:true})}catch(e){}
+}
+function dpClose(){var s=DPK.st;DPK.st=null;dpEl.hidden=true;var b=s&&s.prev;if(b&&b.isConnected&&b.focus)try{b.focus({preventScroll:true})}catch(e){}}
+function dpPaint(){
+  var s=DPK.st;if(!s)return;var h='',isM=s.mode==='month',td=isM?dpMk(0):dpNow(0),pr=dpParse(s.sel,s.mode);
+  var pill=pr?(isM?DPK.MS[pr.m]+' '+pr.y:DPK.WD[new Date(pr.y,pr.m,pr.d).getDay()]+', '+pr.d+' '+DPK.MS[pr.m]):'Not set';
+  h+='<div class="dpbk" data-k="x"></div><div class="dpsh" role="dialog" aria-modal="true" aria-label="'+(isM?'Select month':'Select date')+'">';
+  h+='<div class="dph"><b>'+(isM?'Select month':'Select date')+'</b><span class="dpp">'+pill+'</span></div>';
+  var c1=isM?[['This month',dpMk(0)],['Last month',dpMk(-1)]]:[['Today',dpNow(0)],['Yesterday',dpNow(-1)]];
+  h+='<div class="dpc">'+c1.map(function(c){return '<button type="button" data-k="v" data-v="'+c[1]+'" aria-pressed="'+(s.sel===c[1])+'">'+c[0]+'</button>'}).join('')+(s.opt&&s.sel?'<button type="button" class="dpx" data-k="clr">Clear</button>':'')+'</div>';
+  h+='<div class="dpm"><button type="button" data-k="pm" aria-label="'+(isM?'Previous year':'Previous month')+'">‹</button><b>'+(isM?s.y:DPK.MN[s.m]+' '+s.y)+'</b><button type="button" data-k="nm" aria-label="'+(isM?'Next year':'Next month')+'">›</button></div>';
+  if(isM){
+    h+='<div class="dpq">';for(var i=0;i<12;i++){var v=s.y+'-'+dpP(i+1);h+='<button type="button" data-k="v" data-v="'+v+'" class="'+(v===s.sel?'sel ':'')+(v===td?'now':'')+'" aria-pressed="'+(v===s.sel)+'">'+DPK.MS[i]+'</button>'}h+='</div>';
+  }else{
+    h+='<div class="dpw">'+['S','M','T','W','T','F','S'].map(function(x){return '<small aria-hidden="true">'+x+'</small>'}).join('')+'</div><div class="dpg">';
+    var f=new Date(s.y,s.m,1).getDay(),n=new Date(s.y,s.m+1,0).getDate();
+    for(var j=0;j<f;j++)h+='<span></span>';
+    for(var d=1;d<=n;d++){var dv=dpS(s.y,s.m,d);h+='<button type="button" data-k="v" data-v="'+dv+'" class="'+(dv===s.sel?'sel ':'')+(dv===td?'now':'')+'" aria-pressed="'+(dv===s.sel)+'" aria-label="'+DPK.WD[new Date(s.y,s.m,d).getDay()]+' '+d+' '+DPK.MN[s.m]+' '+s.y+'">'+d+'</button>'}
+    h+='</div>';
+  }
+  dpEl.innerHTML=h+'<button type="button" class="dpd" data-k="ok">Done</button></div>';
+}
+function dpGo(k){
+  var s=DPK.st;if(!s)return;
+  if(k==='x'){dpClose();return}
+  if(k==='ok'){var el=dpInp(),v=s.sel;dpClose();if(el&&el.value!==v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}return}
+  if(k==='clr'){s.sel=''}
+  else if(k==='pm'||k==='nm'){var dl=k==='pm'?-1:1;if(s.mode==='month')s.y+=dl;else{s.m+=dl;if(s.m<0){s.m=11;s.y--}if(s.m>11){s.m=0;s.y++}}}
+  dpPaint();
+}
+dpEl.addEventListener('click',function(e){
+  var b=e.target.closest('[data-k]');if(!b||!DPK.st)return;var k=b.dataset.k;
+  if(k==='v'){var s=DPK.st,pr=dpParse(b.dataset.v,s.mode);s.sel=b.dataset.v;if(pr){s.y=pr.y;s.m=pr.m}dpPaint();var cur=dpEl.querySelector('[aria-pressed=true][data-k=v].sel');if(cur)try{cur.focus({preventScroll:true})}catch(er){}return}
+  dpGo(k);
+});
+dpEl.addEventListener('keydown',function(e){if(e.key==='Escape'&&DPK.st){e.preventDefault();dpClose()}});
+/* the phone's own picker is replaced: date and month fields only show the value and open this sheet */
+function dpOn(i){if(i.dataset.dp)return;i.dataset.dp='1';i.readOnly=true}
+function dpSweep(){Array.prototype.forEach.call(document.querySelectorAll('input[type=date],input[type=month]'),dpOn)}
+dpSweep();var dpRaf=0;
+new MutationObserver(function(){if(dpRaf)return;dpRaf=requestAnimationFrame(function(){dpRaf=0;dpSweep()})}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(e){var i=e.target.closest&&e.target.closest('input[type=date],input[type=month]');if(!i||i.disabled)return;e.preventDefault();dpOn(i);dpOpen(i)},true);
+document.addEventListener('keydown',function(e){var i=e.target;if(!i||!i.matches||!i.matches('input[type=date],input[type=month]'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();dpOpen(i)}},true);
+/* end of date and month picker */
 setTab(S.tab,true);
 try{
   HB={i:0,stack:['home'],skip:0,pop:0,ovPop:0};
@@ -5877,6 +5957,7 @@ try{
     if(HB.skip>0){HB.skip--;return}
     var st=e.state,i=st&&typeof st.i==='number'?st.i:0,t=(st&&st.t)||'home';
     var prevI=HB.i;HB.i=i;
+    if(!dpEl.hidden){HB.ovPop=1;dpClose();return} /* date picker: back closes it only */
     if(i<prevI&&drOpen){drShow(false,true);return} /* phone Back closes the menu drawer only */
     /* CHANGE 2: phone Back closes the not enough balance pop-up only */if(i<prevI&&!nbEl.hidden){nbEl.hidden=true;HB.i=prevI;HB.skip++;history.go(1);return}/* END CHANGE 2 */
     if(!dEl.hidden){HB.ovPop=1;dEl.hidden=true;return} /* diary popup: back closes it */
@@ -5915,6 +5996,11 @@ try{
     if(open&&!dEl._o){dEl._o=1;HB.i++;HB.stack.length=HB.i;HB.stack[HB.i]=S.tab;history.pushState({i:HB.i,t:S.tab},'')}
     else if(!open&&dEl._o){dEl._o=0;if(HB.ovPop)HB.ovPop=0;else{HB.skip++;HB.i--;history.go(-1)}}
   }).observe(dEl,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(function(){ /* the date picker gets its own history entry too */
+    var open=!dpEl.hidden;
+    if(open&&!dpEl._o){dpEl._o=1;HB.i++;HB.stack.length=HB.i;HB.stack[HB.i]=S.tab;history.pushState({i:HB.i,t:S.tab},'')}
+    else if(!open&&dpEl._o){dpEl._o=0;if(HB.ovPop)HB.ovPop=0;else{HB.skip++;HB.i--;history.go(-1)}}
+  }).observe(dpEl,{attributes:true,attributeFilter:['hidden']});
 }catch(e){HB=null}
 paintBC();
 render();
