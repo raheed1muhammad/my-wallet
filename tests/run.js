@@ -564,6 +564,11 @@ function testBudget() {
   eq('no income: no result', m.days[0].state, 'none');
   const h = A.bgHistory(A.bgIndex(base.concat([I('2026-04-05', 'expense', 9)]), 'OMR'), 'OMR', cfg, '2026-04-10', () => 0);
   eq('streak restarts after a miss', [h.cur, h.best, h.okDays], [4, 4, 8]);
+  // old default Needs list moves to the new default; a customised list stays
+  const oldD = ['Rent', 'Food', 'Bank charges'], newD = ['Family & Remittance', 'Bank charges', 'Bills'];
+  eq('old default Needs list moves to new default', A.bgClean({ on: true, nd: ['Bank charges', 'Food', 'Rent'] }, newD, oldD).nd, newD);
+  eq('customised Needs list stays', A.bgClean({ on: true, nd: ['Rent'] }, newD, oldD).nd, ['Rent']);
+  eq('new user gets new default', A.bgClean(null, newD, oldD).nd, newD);
   const r = A.bgClean({ on: true, r: [{ m: '2026-05', p: [40, 40, 20] }, { m: '2026-06', p: [90, 90, 90] }], sv: { 'OMR2026-05': 5, bad: 2 } }, []);
   eq('new rule starts at its month', [A.bgRule(r, '2026-04'), A.bgRule(r, '2026-07')], [[50, 30, 20], [40, 40, 20]]);
   eq('bad saved values dropped', Object.keys(r.sv), ['OMR2026-05']);
