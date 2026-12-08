@@ -1591,7 +1591,7 @@ var ACC_CUR=NEP?{'Cash':['OMR','INR']}:{'Cash':['OMR','INR'],'Airtel Payments Ba
 function curs(a){return ACC_CUR[a]||['OMR','INR']}
 function allowsCur(a,c){return curs(a).indexOf(c)>-1}
 var CATS={
-  expense:['Food & Groceries','Rent','Transport & Fuel','Bills','Utilities','Shopping','Health','Family & Remittance','Travel','Education','Entertainment','Bank charges','Other'],
+  expense:['Food Grocery Shopping','Food & Grocery','Rent','Transport & Fuel','Bills','Utilities','Shopping','Health','Family & Remittance','Travel','Education','Entertainment','Bank charges','Other'],
   income:['Salary','Business','Freelance','Bonus','Gift','Refund','Other']
 };
 var LOAN_INT_PAID='Loan interest & charges',LOAN_INT_GOT='Loan interest received';
@@ -2835,9 +2835,9 @@ document.addEventListener('click',function(ev){if(S.bc.mode!=='idle'&&!ev.target
 
 /* ---------- SIP: guidance, record, calculator, month analysis ---------- */
 var planPending={};
-var BG_NEEDS=['Family & Remittance','Bank charges','Bills','Bills & Utilities']; /* diary: only these stay out of the daily limit (old Bills & Utilities entries stay here) */
-var BG_OLD_NEEDS=['Food & Groceries','Rent','Transport & Fuel','Bills & Utilities','Health','Education','Family & Remittance','Bank charges',LOAN_INT_PAID]; /* the earlier default, moved to BG_NEEDS if never changed */
-var SIP_NEEDS=['Food & Groceries','Rent','Transport & Fuel','Bills & Utilities','Bills','Utilities','Health','Education','Family & Remittance','Bank charges',LOAN_INT_PAID];
+var BG_NEEDS=['Family & Remittance','Bank charges','Bills','Bills & Utilities','Food Grocery Shopping']; /* diary: only these stay out of the daily limit (old Bills & Utilities entries stay here) */
+var BG_OLD_NEEDS=[['Food & Groceries','Rent','Transport & Fuel','Bills & Utilities','Health','Education','Family & Remittance','Bank charges',LOAN_INT_PAID],['Family & Remittance','Bank charges','Bills','Bills & Utilities']]; /* the earlier default, moved to BG_NEEDS if never changed */
+var SIP_NEEDS=['Food & Groceries','Food Grocery Shopping','Food & Grocery','Rent','Transport & Fuel','Bills & Utilities','Bills','Utilities','Health','Education','Family & Remittance','Bank charges',LOAN_INT_PAID];
 function curMk(){return todayStr().slice(0,7)}
 function addMk(mk,n){return addMonths(mk+'-01',n).slice(0,7)}
 function monthLabel(mk){return F_MONTH.format(parse(mk+'-01'))}
@@ -3016,9 +3016,9 @@ function renderSipAnalysis(){
     }).join('')+'</tbody></table></div><p class="fine">Needs: rent, food, transport, bills, health, education, family remittance, bank charges. Wants: shopping, travel, entertainment, other. Savings: income not spent, which is where the SIP comes from.</p>';
   }else h+='<p class="fine">Add income for this month to see the split.</p>';
   if(inc>0){
-    var G=[['Rent',25,30],['Transport & Fuel',10,15],['Food & Groceries',10,15],['Bills',5,10]];
+    var G=[['Rent',25,30],['Transport & Fuel',10,15],['Food & Groceries',10,15,['Food Grocery Shopping','Food & Grocery']],['Bills',5,10,['Bills & Utilities','Utilities']]];
     h+='<div class="cats-h">Spending against usual guides</div><div class="tw"><table style="min-width:380px"><thead><tr><th>Category</th><th class="r">Of income</th><th>Usual guide</th><th>Result</th></tr></thead><tbody>'+G.map(function(g){
-      var pc=(a.cats[g[0]]||0)/inc*100,over=pc>g[2];
+      var pc=[g[0]].concat(g[3]||[]).reduce(function(t,k){return t+(a.cats[k]||0)},0)/inc*100,over=pc>g[2];
       return '<tr class="row"><td>'+esc(g[0])+'</td><td class="r">'+pc.toFixed(0)+'%</td><td>'+g[1]+'% to '+g[2]+'%</td><td><span class="pill '+(over?'bad':'good')+'">'+(over?'Over by '+(pc-g[2]).toFixed(0)+' points':'Within guide')+'</span></td></tr>';
     }).join('')+'</tbody></table></div><p class="fine">Guides are general rules of thumb, not rules for your situation.</p>';
   }
@@ -3526,12 +3526,13 @@ function setSvg(n){return '<svg viewBox="0 0 24 24" width="20" height="20" fill=
 var BG_DEF=[50,30,20];
 function bgRuleOk(p){return Array.isArray(p)&&p.length===3&&p.every(function(v){return typeof v==='number'&&v>=0&&v<=100&&Math.round(v)===v})&&p[0]+p[1]+p[2]===100&&p[1]>0}
 function bgClean(d,needs,oldNeeds){
+  if(oldNeeds&&typeof oldNeeds[0]==='string')oldNeeds=[oldNeeds];
   var o={on:false,cur:'OMR',r:[],nd:needs.slice(),sv:{}};
   if(!d||typeof d!=='object')return o;
   o.on=d.on===true;if(d.cur==='INR')o.cur='INR';
   if(Array.isArray(d.r))o.r=d.r.filter(function(x){return x&&/^\d{4}-\d\d$/.test(x.m)&&bgRuleOk(x.p)}).map(function(x){return {m:x.m,p:x.p.slice()}}).sort(function(a,b){return a.m<b.m?-1:1}).slice(-60);
   if(Array.isArray(d.nd))o.nd=d.nd.filter(function(x){return typeof x==='string'&&x&&x.length<=60}).slice(0,60);
-  if(oldNeeds&&o.nd.length===oldNeeds.length&&oldNeeds.every(function(x){return o.nd.indexOf(x)>-1}))o.nd=needs.slice(); /* still the old default list: move to the new default */
+  if(oldNeeds&&oldNeeds.some(function(ol){return o.nd.length===ol.length&&ol.every(function(x){return o.nd.indexOf(x)>-1})}))o.nd=needs.slice(); /* still the old default list: move to the new default */
   if(d.sv&&typeof d.sv==='object')Object.keys(d.sv).filter(function(k){return /^(OMR|INR)\d{4}-\d\d$/.test(k)&&typeof d.sv[k]==='number'&&d.sv[k]>0&&d.sv[k]<1e10}).sort(function(a,b){return a.slice(3)<b.slice(3)?-1:1}).slice(-120).forEach(function(k){o.sv[k]=d.sv[k]});
   return o;
 }
@@ -5804,7 +5805,7 @@ var LICON={
   sip:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/>'
 };
-var LCATICON={'Food & Groceries':['food',140],'Rent':['home',215],'Transport & Fuel':['car',265],'Bills & Utilities':['bolt',45],'Bills':['note',45],'Utilities':['bolt',60],'Shopping':['bag',340],'Health':['heart',355],'Family & Remittance':['users',20],'Travel':['send',195],'Education':['cap',235],'Entertainment':['play',290],'Bank charges':['pct',205],'Salary':['note',150],'Business':['brief',30],'Freelance':['laptop',185],'Bonus':['star',50],'Gift':['gift',320],'Refund':['undo',165]};
+var LCATICON={'Food & Groceries':['food',140],'Food Grocery Shopping':['food',140],'Food & Grocery':['food',150],'Rent':['home',215],'Transport & Fuel':['car',265],'Bills & Utilities':['bolt',45],'Bills':['note',45],'Utilities':['bolt',60],'Shopping':['bag',340],'Health':['heart',355],'Family & Remittance':['users',20],'Travel':['send',195],'Education':['cap',235],'Entertainment':['play',290],'Bank charges':['pct',205],'Salary':['note',150],'Business':['brief',30],'Freelance':['laptop',185],'Bonus':['star',50],'Gift':['gift',320],'Refund':['undo',165]};
 function lIcon(k){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(LICON[k]||LICON.tag)+'</svg>'}
 function lAv(o){
   if((o.kind==='person'||o.kind==='fp')&&isCo(o.title))return '<span class="av ic" style="--h:'+hueOf(o.title)+'">'+lIcon('co')+'</span>';

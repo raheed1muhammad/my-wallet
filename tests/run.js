@@ -567,6 +567,7 @@ function testBudget() {
   // old default Needs list moves to the new default; a customised list stays
   const oldD = ['Rent', 'Food', 'Bank charges'], newD = ['Family & Remittance', 'Bank charges', 'Bills'];
   eq('old default Needs list moves to new default', A.bgClean({ on: true, nd: ['Bank charges', 'Food', 'Rent'] }, newD, oldD).nd, newD);
+  eq('either earlier default list moves to the new one', A.bgClean({ on: true, nd: ['Bills'] }, newD, [oldD, ['Bills']]).nd, newD);
   eq('customised Needs list stays', A.bgClean({ on: true, nd: ['Rent'] }, newD, oldD).nd, ['Rent']);
   eq('new user gets new default', A.bgClean(null, newD, oldD).nd, newD);
   const r = A.bgClean({ on: true, r: [{ m: '2026-05', p: [40, 40, 20] }, { m: '2026-06', p: [90, 90, 90] }], sv: { 'OMR2026-05': 5, bad: 2 } }, []);
